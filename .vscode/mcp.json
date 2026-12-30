@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "store-ownership-ro": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/mcp_ownership_ro.py"
+      ],
+      "env": {
+        "BACKSTAGE_URL": "http://127.0.0.1:17007",
+        "BACKSTAGE_TOKEN": "poc-read-token"
+      }
+    }
+  }
+}

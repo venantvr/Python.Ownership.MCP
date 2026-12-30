@@ -1,0 +1,169 @@
+[
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Component",
+    "metadata": {
+      "name": "sales",
+      "description": "From the cart to the order",
+      "annotations": {
+        "shop.example/folders": "services/sales/,web/cart/"
+      }
+    },
+    "spec": {
+      "type": "service",
+      "lifecycle": "production",
+      "owner": "group:default/sales-team",
+      "dependsOn": [
+        "component:default/payment",
+        "component:default/inventory"
+      ]
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Component",
+    "metadata": {
+      "name": "payment",
+      "description": "Collect and refund",
+      "annotations": {
+        "shop.example/folders": "services/payment/"
+      }
+    },
+    "spec": {
+      "type": "service",
+      "lifecycle": "production",
+      "owner": "group:default/payment-team",
+      "dependsOn": []
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Component",
+    "metadata": {
+      "name": "inventory",
+      "description": "What is available",
+      "annotations": {
+        "shop.example/folders": "services/inventory/"
+      }
+    },
+    "spec": {
+      "type": "service",
+      "lifecycle": "production",
+      "owner": "group:default/logistics-team",
+      "dependsOn": []
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Component",
+    "metadata": {
+      "name": "shipping",
+      "description": "From the prepared parcel to the delivered parcel",
+      "annotations": {
+        "shop.example/folders": "services/shipping/"
+      }
+    },
+    "spec": {
+      "type": "service",
+      "lifecycle": "production",
+      "owner": "group:default/logistics-team",
+      "dependsOn": [
+        "component:default/sales",
+        "component:default/inventory"
+      ]
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Component",
+    "metadata": {
+      "name": "message-bus",
+      "description": "Shared event bus",
+      "annotations": {
+        "shop.example/folders": "platform/messages/"
+      }
+    },
+    "spec": {
+      "type": "service",
+      "lifecycle": "production",
+      "owner": "group:default/platform-team",
+      "dependsOn": []
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Group",
+    "metadata": {
+      "name": "sales-team",
+      "description": "Make the shop sell",
+      "annotations": {
+        "shop.example/team-topology": "stream-aligned",
+        "shop.example/channel": "#sales",
+        "shop.example/lead": "@sales-lead",
+        "shop.example/backup": "@sales-backup",
+        "shop.example/on-call-phone": "+1 555 010 0001"
+      }
+    },
+    "spec": {
+      "type": "team",
+      "children": []
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Group",
+    "metadata": {
+      "name": "payment-team",
+      "description": "Master the complexity of banking",
+      "annotations": {
+        "shop.example/team-topology": "complicated-subsystem",
+        "shop.example/channel": "#payment",
+        "shop.example/lead": "@payment-lead",
+        "shop.example/backup": "@payment-backup",
+        "shop.example/on-call-phone": "+1 555 010 0002"
+      }
+    },
+    "spec": {
+      "type": "team",
+      "children": []
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Group",
+    "metadata": {
+      "name": "logistics-team",
+      "description": "Deliver the right thing on time",
+      "annotations": {
+        "shop.example/team-topology": "stream-aligned",
+        "shop.example/channel": "#logistics",
+        "shop.example/lead": "@logistics-lead",
+        "shop.example/backup": "@logistics-backup",
+        "shop.example/on-call-phone": "+1 555 010 0003"
+      }
+    },
+    "spec": {
+      "type": "team",
+      "children": []
+    }
+  },
+  {
+    "apiVersion": "backstage.io/v1alpha1",
+    "kind": "Group",
+    "metadata": {
+      "name": "platform-team",
+      "description": "Offer internal services that are easy to use",
+      "annotations": {
+        "shop.example/team-topology": "platform",
+        "shop.example/channel": "#platform",
+        "shop.example/lead": "@platform-lead",
+        "shop.example/backup": "@platform-backup",
+        "shop.example/on-call-phone": "+1 555 010 0004"
+      }
+    },
+    "spec": {
+      "type": "team",
+      "children": []
+    }
+  }
+]

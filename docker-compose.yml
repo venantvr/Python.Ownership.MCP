@@ -1,0 +1,15 @@
+services:
+  backstage: # light stand-in for the Backstage Catalog API; put the URL of the real one in BACKSTAGE_URL
+    image: python:3.13-alpine
+    container_name: store-ownership
+    command: ["python", "/init/backstage.py"]
+    environment:
+      READ_TOKEN: poc-read-token
+    ports:
+      - "127.0.0.1:17007:7007"
+    volumes:
+      - ./init:/init:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 7007), 1)"]
+      interval: 1s
+      retries: 20

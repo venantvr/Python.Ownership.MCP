@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "store-ownership-ro": {
+      "command": "./.venv/bin/python",
+      "args": [
+        "mcp_ownership_ro.py"
+      ],
+      "env": {
+        "BACKSTAGE_URL": "http://127.0.0.1:17007",
+        "BACKSTAGE_TOKEN": "poc-read-token"
+      }
+    }
+  }
+}
